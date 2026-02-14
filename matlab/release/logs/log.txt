@@ -1,0 +1,1842 @@
+03-Mar-2022 16:53:47
+* use generator: random
+* use LP solver: gurobi
+* use deadline range: [1, 2]*CCT0 
+* use seed: 1
+* use config [5, 10], with flow_range = [1, 5]
+
+EXECUTION OF DCOFLOW ALGORITHM (variant: 'dcoflow_min_all')
+Processing time matrix D: [n_links * n_coflow]
+0.00000	1.77069	0.00000	0.00000	0.92242	0.00000	0.00000	0.00000	0.00000	0.55709
+0.00000	0.52645	0.00000	0.00000	0.73087	1.64609	0.00000	0.00000	0.00000	0.00000
+1.12073	0.42698	1.18575	0.00000	0.66288	0.00000	0.94471	0.00000	0.00000	0.00000
+0.00000	0.89026	0.00000	1.35944	0.00000	0.54599	0.00000	1.05659	1.08457	2.53715
+0.00000	0.00000	0.00000	0.00000	0.69295	0.83995	0.00000	0.00000	0.00000	0.00000
+0.00000	0.71652	0.00000	0.00000	0.66288	1.69173	0.00000	0.00000	0.00000	0.96321
+1.12073	0.00000	0.00000	0.00000	0.73087	0.79431	0.00000	0.00000	0.00000	0.00000
+0.00000	1.94443	0.00000	0.00000	0.92242	0.00000	0.00000	1.05659	0.00000	0.55709
+0.00000	0.00000	1.18575	1.35944	0.69295	0.54599	0.94471	0.00000	0.00000	0.87544
+0.00000	0.95343	0.00000	0.00000	0.00000	0.00000	0.00000	0.00000	1.08457	0.69850
+
+-----------------Unscheduled coflows = [1,2,3,4,5,6,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 7.4740
+Coflows using b: Sb = [2,4,6,8,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.4750
+	on link 4: psi = 2.5372*(4.1029-7.4740) = -8.5529
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0661
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-5.6043) = -1.3143
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.9545
+
+Decision: reject coflow 10 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,4,5,6,7,8,9]-----------------
+Bottleneck is 4 with completion time 4.9369
+Coflows using b: Sb = [2,4,6,8,9]
+
+RejectCoflow: considering coflow 9 with deadline 1.0877
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 4: psi = 1.0846*(1.0877-4.9369) = -4.1747
+	on link 10: psi = 1.0846*(1.0877-2.0380) = -1.0307
+
+Decision: reject coflow 9 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,4,5,6,7,8]-----------------
+Bottleneck is 9 with completion time 4.7288
+Coflows using b: Sb = [3,4,5,6,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-4.3410) = -2.4023
+	on link 9: psi = 0.9447*(1.7981-4.7288) = -2.7686
+
+Decision: reject coflow 3 among those using bottleneck 9
+
+-----------------Unscheduled coflows = [1,2,4,5,6,7,8]-----------------
+Bottleneck is 8 with completion time 3.9234
+Coflows using b: Sb = [2,5,8]
+
+RejectCoflow: considering coflow 8 with deadline 1.6627
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 4: psi = 1.0566*(1.6627-3.8523) = -2.3135
+	on link 8: psi = 1.0566*(1.6627-3.9234) = -2.3886
+
+Decision: reject coflow 5 among those using bottleneck 8
+
+-----------------Unscheduled coflows = [1,2,4,6,7,8]-----------------
+Bottleneck is 4 with completion time 3.8523
+Coflows using b: Sb = [2,4,6,8]
+
+RejectCoflow: considering coflow 8 with deadline 1.6627
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 4: psi = 1.0566*(1.6627-3.8523) = -2.3135
+	on link 8: psi = 1.0566*(1.6627-3.0010) = -1.4140
+
+Decision: reject coflow 4 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,6,7,8]-----------------
+Bottleneck is 8 with completion time 3.0010
+Coflows using b: Sb = [2,8]
+Coflow 2 can be scheduled as the last one on link 8
+
+-----------------Unscheduled coflows = [1,6,7,8]-----------------
+Bottleneck is 3 with completion time 2.0654
+Coflows using b: Sb = [1,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-2.0654) = -0.2525
+	on link 9: psi = 0.9447*(1.7981-1.4907) = 0.2904
+
+Decision: reject coflow 1 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [6,7,8]-----------------
+Bottleneck is 6 with completion time 1.6917
+Coflows using b: Sb = [6]
+Coflow 6 can be scheduled as the last one on link 6
+
+-----------------Unscheduled coflows = [7,8]-----------------
+Bottleneck is 8 with completion time 1.0566
+Coflows using b: Sb = [8]
+Coflow 8 can be scheduled as the last one on link 8
+
+-----------------Unscheduled coflows = [7]-----------------
+Bottleneck is 9 with completion time 0.9447
+Coflows using b: Sb = [7]
+Coflow 7 can be scheduled as the last one on link 9
+sigma = [7,8,6,1,2,4,5,3,9,10]
+sigma* = [1,4,5,3,9,10]
+
+RemoveLateCoflow: consider coflow 1: cct = 2.0654, deadline = 1.2493
+Coflow 1 is definitely rejected
+
+RemoveLateCoflow: consider coflow 4: cct = 3.8523, deadline = 2.1457
+Coflow 4 is definitely rejected
+
+RemoveLateCoflow: consider coflow 5: cct = 3.9234, deadline = 1.2989
+Coflow 5 is definitely rejected
+
+RemoveLateCoflow: consider coflow 3: cct = 2.6764, deadline = 1.7192
+Coflow 3 is definitely rejected
+
+RemoveLateCoflow: consider coflow 9: cct = 3.5774, deadline = 1.0877
+Coflow 9 is definitely rejected
+
+RemoveLateCoflow: consider coflow 10: cct = 5.0300, deadline = 4.1029
+Coflow 10 is definitely rejected
+
+EXECUTION OF DCOFLOW ALGORITHM (variant: 'dcoflow_min_negative')
+Processing time matrix D: [n_links * n_coflow]
+0.00000	1.77069	0.00000	0.00000	0.92242	0.00000	0.00000	0.00000	0.00000	0.55709
+0.00000	0.52645	0.00000	0.00000	0.73087	1.64609	0.00000	0.00000	0.00000	0.00000
+1.12073	0.42698	1.18575	0.00000	0.66288	0.00000	0.94471	0.00000	0.00000	0.00000
+0.00000	0.89026	0.00000	1.35944	0.00000	0.54599	0.00000	1.05659	1.08457	2.53715
+0.00000	0.00000	0.00000	0.00000	0.69295	0.83995	0.00000	0.00000	0.00000	0.00000
+0.00000	0.71652	0.00000	0.00000	0.66288	1.69173	0.00000	0.00000	0.00000	0.96321
+1.12073	0.00000	0.00000	0.00000	0.73087	0.79431	0.00000	0.00000	0.00000	0.00000
+0.00000	1.94443	0.00000	0.00000	0.92242	0.00000	0.00000	1.05659	0.00000	0.55709
+0.00000	0.00000	1.18575	1.35944	0.69295	0.54599	0.94471	0.00000	0.00000	0.87544
+0.00000	0.95343	0.00000	0.00000	0.00000	0.00000	0.00000	0.00000	1.08457	0.69850
+
+-----------------Unscheduled coflows = [1,2,3,4,5,6,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 7.4740
+Coflows using b: Sb = [2,4,6,8,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.0000
+	on link 4: psi = 2.5372*(4.1029-7.4740) = -8.5529
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0000
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-5.6043) = -1.3143
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.0000
+
+Decision: reject coflow 4 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,6,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 6.1146
+Coflows using b: Sb = [2,6,8,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.0000
+	on link 4: psi = 2.5372*(4.1029-6.1146) = -5.1038
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0000
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-4.2448) = -0.1242
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.0000
+
+Decision: reject coflow 6 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 5.5686
+Coflows using b: Sb = [2,8,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.0000
+	on link 4: psi = 2.5372*(4.1029-5.5686) = -3.7185
+	on link 6: psi = 0.9632*(4.1029-2.3426) = 0.0000
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-3.6988) = 0.0000
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.0000
+
+Decision: reject coflow 8 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,7,9,10]-----------------
+Bottleneck is 4 with completion time 4.5120
+Coflows using b: Sb = [2,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.0000
+	on link 4: psi = 2.5372*(4.1029-4.5120) = -1.0378
+	on link 6: psi = 0.9632*(4.1029-2.3426) = 0.0000
+	on link 8: psi = 0.5571*(4.1029-3.4239) = 0.0000
+	on link 9: psi = 0.8754*(4.1029-3.6988) = 0.0000
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.0000
+
+Decision: reject coflow 9 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,7,10]-----------------
+Bottleneck is 3 with completion time 4.3410
+Coflows using b: Sb = [1,2,3,5,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-4.3410) = -2.4023
+	on link 9: psi = 0.9447*(1.7981-3.6988) = -1.7956
+
+Decision: reject coflow 5 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [1,2,3,7,10]-----------------
+Bottleneck is 3 with completion time 3.6782
+Coflows using b: Sb = [1,2,3,7]
+Coflow 2 can be scheduled as the last one on link 3
+
+-----------------Unscheduled coflows = [1,3,7,10]-----------------
+Bottleneck is 3 with completion time 3.2512
+Coflows using b: Sb = [1,3,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-3.2512) = -1.3727
+	on link 9: psi = 0.9447*(1.7981-3.0059) = -1.1410
+
+Decision: reject coflow 3 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [1,7,10]-----------------
+Bottleneck is 4 with completion time 2.5372
+Coflows using b: Sb = [10]
+Coflow 10 can be scheduled as the last one on link 4
+
+-----------------Unscheduled coflows = [1,7]-----------------
+Bottleneck is 3 with completion time 2.0654
+Coflows using b: Sb = [1,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-2.0654) = -0.2525
+	on link 9: psi = 0.9447*(1.7981-0.9447) = 0.0000
+
+Decision: reject coflow 1 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [7]-----------------
+Bottleneck is 3 with completion time 0.9447
+Coflows using b: Sb = [7]
+Coflow 7 can be scheduled as the last one on link 3
+sigma = [7,1,10,3,2,5,9,8,6,4]
+sigma* = [1,3,5,9,8,6,4]
+
+RemoveLateCoflow: consider coflow 1: cct = 2.0654, deadline = 1.2493
+Coflow 1 is definitely rejected
+
+RemoveLateCoflow: consider coflow 3: cct = 3.0059, deadline = 1.7192
+Coflow 3 is definitely rejected
+
+RemoveLateCoflow: consider coflow 5: cct = 3.4239, deadline = 1.2989
+Coflow 5 is definitely rejected
+
+RemoveLateCoflow: consider coflow 9: cct = 4.5120, deadline = 1.0877
+Coflow 9 is definitely rejected
+
+RemoveLateCoflow: consider coflow 8: cct = 4.4840, deadline = 1.6627
+Coflow 8 is definitely rejected
+
+RemoveLateCoflow: consider coflow 6: cct = 3.9734, deadline = 2.0927
+Coflow 6 is definitely rejected
+
+RemoveLateCoflow: consider coflow 4: cct = 4.7869, deadline = 2.1457
+Coflow 4 is definitely rejected
+
+EXECUTION OF DCOFLOW ALGORITHM (variant: 'dcoflow_min_congested')
+Processing time matrix D: [n_links * n_coflow]
+0.00000	1.77069	0.00000	0.00000	0.92242	0.00000	0.00000	0.00000	0.00000	0.55709
+0.00000	0.52645	0.00000	0.00000	0.73087	1.64609	0.00000	0.00000	0.00000	0.00000
+1.12073	0.42698	1.18575	0.00000	0.66288	0.00000	0.94471	0.00000	0.00000	0.00000
+0.00000	0.89026	0.00000	1.35944	0.00000	0.54599	0.00000	1.05659	1.08457	2.53715
+0.00000	0.00000	0.00000	0.00000	0.69295	0.83995	0.00000	0.00000	0.00000	0.00000
+0.00000	0.71652	0.00000	0.00000	0.66288	1.69173	0.00000	0.00000	0.00000	0.96321
+1.12073	0.00000	0.00000	0.00000	0.73087	0.79431	0.00000	0.00000	0.00000	0.00000
+0.00000	1.94443	0.00000	0.00000	0.92242	0.00000	0.00000	1.05659	0.00000	0.55709
+0.00000	0.00000	1.18575	1.35944	0.69295	0.54599	0.94471	0.00000	0.00000	0.87544
+0.00000	0.95343	0.00000	0.00000	0.00000	0.00000	0.00000	0.00000	1.08457	0.69850
+
+-----------------Unscheduled coflows = [1,2,3,4,5,6,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 7.4740
+Coflows using b: Sb = [2,4,6,8,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.4750
+	on link 4: psi = 2.5372*(4.1029-7.4740) = -8.5529
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0661
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-5.6043) = -1.3143
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.9545
+
+Decision: reject coflow 4 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,6,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 6.1146
+Coflows using b: Sb = [2,6,8,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.4750
+	on link 4: psi = 2.5372*(4.1029-6.1146) = -5.1038
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0661
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-4.2448) = -0.1242
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.9545
+
+Decision: reject coflow 8 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,6,7,9,10]-----------------
+Bottleneck is 4 with completion time 5.0580
+Coflows using b: Sb = [2,6,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.4750
+	on link 4: psi = 2.5372*(4.1029-5.0580) = -2.4231
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0661
+	on link 8: psi = 0.5571*(4.1029-3.4239) = 0.3783
+	on link 9: psi = 0.8754*(4.1029-4.2448) = -0.1242
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.9545
+
+Decision: reject coflow 6 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,7,9,10]-----------------
+Bottleneck is 4 with completion time 4.5120
+Coflows using b: Sb = [2,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.4750
+	on link 4: psi = 2.5372*(4.1029-4.5120) = -1.0378
+	on link 6: psi = 0.9632*(4.1029-2.3426) = 1.6956
+	on link 8: psi = 0.5571*(4.1029-3.4239) = 0.3783
+	on link 9: psi = 0.8754*(4.1029-3.6988) = 0.3538
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.9545
+
+Decision: reject coflow 9 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,7,10]-----------------
+Bottleneck is 3 with completion time 4.3410
+Coflows using b: Sb = [1,2,3,5,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-4.3410) = -2.4023
+	on link 9: psi = 0.9447*(1.7981-3.6988) = -1.7956
+
+Decision: reject coflow 5 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [1,2,3,7,10]-----------------
+Bottleneck is 3 with completion time 3.6782
+Coflows using b: Sb = [1,2,3,7]
+Coflow 2 can be scheduled as the last one on link 3
+
+-----------------Unscheduled coflows = [1,3,7,10]-----------------
+Bottleneck is 3 with completion time 3.2512
+Coflows using b: Sb = [1,3,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-3.2512) = -1.3727
+	on link 9: psi = 0.9447*(1.7981-3.0059) = -1.1410
+
+Decision: reject coflow 3 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [1,7,10]-----------------
+Bottleneck is 4 with completion time 2.5372
+Coflows using b: Sb = [10]
+Coflow 10 can be scheduled as the last one on link 4
+
+-----------------Unscheduled coflows = [1,7]-----------------
+Bottleneck is 3 with completion time 2.0654
+Coflows using b: Sb = [1,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-2.0654) = -0.2525
+	on link 9: psi = 0.9447*(1.7981-0.9447) = 0.8062
+
+Decision: reject coflow 1 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [7]-----------------
+Bottleneck is 3 with completion time 0.9447
+Coflows using b: Sb = [7]
+Coflow 7 can be scheduled as the last one on link 3
+sigma = [7,1,10,3,2,5,9,6,8,4]
+sigma* = [1,3,5,9,6,8,4]
+
+RemoveLateCoflow: consider coflow 1: cct = 2.0654, deadline = 1.2493
+Coflow 1 is definitely rejected
+
+RemoveLateCoflow: consider coflow 3: cct = 3.0059, deadline = 1.7192
+Coflow 3 is definitely rejected
+
+RemoveLateCoflow: consider coflow 5: cct = 3.4239, deadline = 1.2989
+Coflow 5 is definitely rejected
+
+RemoveLateCoflow: consider coflow 9: cct = 4.5120, deadline = 1.0877
+Coflow 9 is definitely rejected
+
+RemoveLateCoflow: consider coflow 6: cct = 3.9734, deadline = 2.0927
+Coflow 6 is definitely rejected
+
+RemoveLateCoflow: consider coflow 8: cct = 4.4840, deadline = 1.6627
+Coflow 8 is definitely rejected
+
+RemoveLateCoflow: consider coflow 4: cct = 4.7869, deadline = 2.1457
+Coflow 4 is definitely rejected
+
+EXECUTION OF DCOFLOW ALGORITHM (variant: 'w_dcoflow_min_all')
+Processing time matrix D: [n_links * n_coflow]
+0.00000	1.77069	0.00000	0.00000	0.92242	0.00000	0.00000	0.00000	0.00000	0.55709
+0.00000	0.52645	0.00000	0.00000	0.73087	1.64609	0.00000	0.00000	0.00000	0.00000
+1.12073	0.42698	1.18575	0.00000	0.66288	0.00000	0.94471	0.00000	0.00000	0.00000
+0.00000	0.89026	0.00000	1.35944	0.00000	0.54599	0.00000	1.05659	1.08457	2.53715
+0.00000	0.00000	0.00000	0.00000	0.69295	0.83995	0.00000	0.00000	0.00000	0.00000
+0.00000	0.71652	0.00000	0.00000	0.66288	1.69173	0.00000	0.00000	0.00000	0.96321
+1.12073	0.00000	0.00000	0.00000	0.73087	0.79431	0.00000	0.00000	0.00000	0.00000
+0.00000	1.94443	0.00000	0.00000	0.92242	0.00000	0.00000	1.05659	0.00000	0.55709
+0.00000	0.00000	1.18575	1.35944	0.69295	0.54599	0.94471	0.00000	0.00000	0.87544
+0.00000	0.95343	0.00000	0.00000	0.00000	0.00000	0.00000	0.00000	1.08457	0.69850
+
+-----------------Unscheduled coflows = [1,2,3,4,5,6,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 7.4740
+Coflows using b: Sb = [2,4,6,8,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.4750
+	on link 4: psi = 2.5372*(4.1029-7.4740) = -8.5529
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0661
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-5.6043) = -1.3143
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.9545
+
+Decision: reject coflow 10 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,4,5,6,7,8,9]-----------------
+Bottleneck is 4 with completion time 4.9369
+Coflows using b: Sb = [2,4,6,8,9]
+
+RejectCoflow: considering coflow 9 with deadline 1.0877
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 4: psi = 1.0846*(1.0877-4.9369) = -4.1747
+	on link 10: psi = 1.0846*(1.0877-2.0380) = -1.0307
+
+Decision: reject coflow 9 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,4,5,6,7,8]-----------------
+Bottleneck is 9 with completion time 4.7288
+Coflows using b: Sb = [3,4,5,6,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-4.3410) = -2.4023
+	on link 9: psi = 0.9447*(1.7981-4.7288) = -2.7686
+
+Decision: reject coflow 3 among those using bottleneck 9
+
+-----------------Unscheduled coflows = [1,2,4,5,6,7,8]-----------------
+Bottleneck is 8 with completion time 3.9234
+Coflows using b: Sb = [2,5,8]
+
+RejectCoflow: considering coflow 8 with deadline 1.6627
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 4: psi = 1.0566*(1.6627-3.8523) = -2.3135
+	on link 8: psi = 1.0566*(1.6627-3.9234) = -2.3886
+
+Decision: reject coflow 5 among those using bottleneck 8
+
+-----------------Unscheduled coflows = [1,2,4,6,7,8]-----------------
+Bottleneck is 4 with completion time 3.8523
+Coflows using b: Sb = [2,4,6,8]
+
+RejectCoflow: considering coflow 8 with deadline 1.6627
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 4: psi = 1.0566*(1.6627-3.8523) = -2.3135
+	on link 8: psi = 1.0566*(1.6627-3.0010) = -1.4140
+
+Decision: reject coflow 4 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,6,7,8]-----------------
+Bottleneck is 8 with completion time 3.0010
+Coflows using b: Sb = [2,8]
+Coflow 2 can be scheduled as the last one on link 8
+
+-----------------Unscheduled coflows = [1,6,7,8]-----------------
+Bottleneck is 3 with completion time 2.0654
+Coflows using b: Sb = [1,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-2.0654) = -0.2525
+	on link 9: psi = 0.9447*(1.7981-1.4907) = 0.2904
+
+Decision: reject coflow 1 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [6,7,8]-----------------
+Bottleneck is 6 with completion time 1.6917
+Coflows using b: Sb = [6]
+Coflow 6 can be scheduled as the last one on link 6
+
+-----------------Unscheduled coflows = [7,8]-----------------
+Bottleneck is 8 with completion time 1.0566
+Coflows using b: Sb = [8]
+Coflow 8 can be scheduled as the last one on link 8
+
+-----------------Unscheduled coflows = [7]-----------------
+Bottleneck is 9 with completion time 0.9447
+Coflows using b: Sb = [7]
+Coflow 7 can be scheduled as the last one on link 9
+sigma = [7,8,6,1,2,4,5,3,9,10]
+sigma* = [1,4,5,3,9,10]
+
+RemoveLateCoflow: consider coflow 1: cct = 2.0654, deadline = 1.2493
+Coflow 1 is definitely rejected
+
+RemoveLateCoflow: consider coflow 4: cct = 3.8523, deadline = 2.1457
+Coflow 4 is definitely rejected
+
+RemoveLateCoflow: consider coflow 5: cct = 3.9234, deadline = 1.2989
+Coflow 5 is definitely rejected
+
+RemoveLateCoflow: consider coflow 3: cct = 2.6764, deadline = 1.7192
+Coflow 3 is definitely rejected
+
+RemoveLateCoflow: consider coflow 9: cct = 3.5774, deadline = 1.0877
+Coflow 9 is definitely rejected
+
+RemoveLateCoflow: consider coflow 10: cct = 5.0300, deadline = 4.1029
+Coflow 10 is definitely rejected
+
+EXECUTION OF DCOFLOW ALGORITHM (variant: 'w_dcoflow_min_negative')
+Processing time matrix D: [n_links * n_coflow]
+0.00000	1.77069	0.00000	0.00000	0.92242	0.00000	0.00000	0.00000	0.00000	0.55709
+0.00000	0.52645	0.00000	0.00000	0.73087	1.64609	0.00000	0.00000	0.00000	0.00000
+1.12073	0.42698	1.18575	0.00000	0.66288	0.00000	0.94471	0.00000	0.00000	0.00000
+0.00000	0.89026	0.00000	1.35944	0.00000	0.54599	0.00000	1.05659	1.08457	2.53715
+0.00000	0.00000	0.00000	0.00000	0.69295	0.83995	0.00000	0.00000	0.00000	0.00000
+0.00000	0.71652	0.00000	0.00000	0.66288	1.69173	0.00000	0.00000	0.00000	0.96321
+1.12073	0.00000	0.00000	0.00000	0.73087	0.79431	0.00000	0.00000	0.00000	0.00000
+0.00000	1.94443	0.00000	0.00000	0.92242	0.00000	0.00000	1.05659	0.00000	0.55709
+0.00000	0.00000	1.18575	1.35944	0.69295	0.54599	0.94471	0.00000	0.00000	0.87544
+0.00000	0.95343	0.00000	0.00000	0.00000	0.00000	0.00000	0.00000	1.08457	0.69850
+
+-----------------Unscheduled coflows = [1,2,3,4,5,6,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 7.4740
+Coflows using b: Sb = [2,4,6,8,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.0000
+	on link 4: psi = 2.5372*(4.1029-7.4740) = -8.5529
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0000
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-5.6043) = -1.3143
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.0000
+
+Decision: reject coflow 4 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,6,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 6.1146
+Coflows using b: Sb = [2,6,8,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.0000
+	on link 4: psi = 2.5372*(4.1029-6.1146) = -5.1038
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0000
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-4.2448) = -0.1242
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.0000
+
+Decision: reject coflow 6 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 5.5686
+Coflows using b: Sb = [2,8,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.0000
+	on link 4: psi = 2.5372*(4.1029-5.5686) = -3.7185
+	on link 6: psi = 0.9632*(4.1029-2.3426) = 0.0000
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-3.6988) = 0.0000
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.0000
+
+Decision: reject coflow 8 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,7,9,10]-----------------
+Bottleneck is 4 with completion time 4.5120
+Coflows using b: Sb = [2,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.0000
+	on link 4: psi = 2.5372*(4.1029-4.5120) = -1.0378
+	on link 6: psi = 0.9632*(4.1029-2.3426) = 0.0000
+	on link 8: psi = 0.5571*(4.1029-3.4239) = 0.0000
+	on link 9: psi = 0.8754*(4.1029-3.6988) = 0.0000
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.0000
+
+Decision: reject coflow 9 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,7,10]-----------------
+Bottleneck is 3 with completion time 4.3410
+Coflows using b: Sb = [1,2,3,5,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-4.3410) = -2.4023
+	on link 9: psi = 0.9447*(1.7981-3.6988) = -1.7956
+
+Decision: reject coflow 5 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [1,2,3,7,10]-----------------
+Bottleneck is 3 with completion time 3.6782
+Coflows using b: Sb = [1,2,3,7]
+Coflow 2 can be scheduled as the last one on link 3
+
+-----------------Unscheduled coflows = [1,3,7,10]-----------------
+Bottleneck is 3 with completion time 3.2512
+Coflows using b: Sb = [1,3,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-3.2512) = -1.3727
+	on link 9: psi = 0.9447*(1.7981-3.0059) = -1.1410
+
+Decision: reject coflow 3 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [1,7,10]-----------------
+Bottleneck is 4 with completion time 2.5372
+Coflows using b: Sb = [10]
+Coflow 10 can be scheduled as the last one on link 4
+
+-----------------Unscheduled coflows = [1,7]-----------------
+Bottleneck is 3 with completion time 2.0654
+Coflows using b: Sb = [1,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-2.0654) = -0.2525
+	on link 9: psi = 0.9447*(1.7981-0.9447) = 0.0000
+
+Decision: reject coflow 1 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [7]-----------------
+Bottleneck is 3 with completion time 0.9447
+Coflows using b: Sb = [7]
+Coflow 7 can be scheduled as the last one on link 3
+sigma = [7,1,10,3,2,5,9,8,6,4]
+sigma* = [1,3,5,9,8,6,4]
+
+RemoveLateCoflow: consider coflow 1: cct = 2.0654, deadline = 1.2493
+Coflow 1 is definitely rejected
+
+RemoveLateCoflow: consider coflow 3: cct = 3.0059, deadline = 1.7192
+Coflow 3 is definitely rejected
+
+RemoveLateCoflow: consider coflow 5: cct = 3.4239, deadline = 1.2989
+Coflow 5 is definitely rejected
+
+RemoveLateCoflow: consider coflow 9: cct = 4.5120, deadline = 1.0877
+Coflow 9 is definitely rejected
+
+RemoveLateCoflow: consider coflow 8: cct = 4.4840, deadline = 1.6627
+Coflow 8 is definitely rejected
+
+RemoveLateCoflow: consider coflow 6: cct = 3.9734, deadline = 2.0927
+Coflow 6 is definitely rejected
+
+RemoveLateCoflow: consider coflow 4: cct = 4.7869, deadline = 2.1457
+Coflow 4 is definitely rejected
+
+EXECUTION OF DCOFLOW ALGORITHM (variant: 'w_dcoflow_min_congested')
+Processing time matrix D: [n_links * n_coflow]
+0.00000	1.77069	0.00000	0.00000	0.92242	0.00000	0.00000	0.00000	0.00000	0.55709
+0.00000	0.52645	0.00000	0.00000	0.73087	1.64609	0.00000	0.00000	0.00000	0.00000
+1.12073	0.42698	1.18575	0.00000	0.66288	0.00000	0.94471	0.00000	0.00000	0.00000
+0.00000	0.89026	0.00000	1.35944	0.00000	0.54599	0.00000	1.05659	1.08457	2.53715
+0.00000	0.00000	0.00000	0.00000	0.69295	0.83995	0.00000	0.00000	0.00000	0.00000
+0.00000	0.71652	0.00000	0.00000	0.66288	1.69173	0.00000	0.00000	0.00000	0.96321
+1.12073	0.00000	0.00000	0.00000	0.73087	0.79431	0.00000	0.00000	0.00000	0.00000
+0.00000	1.94443	0.00000	0.00000	0.92242	0.00000	0.00000	1.05659	0.00000	0.55709
+0.00000	0.00000	1.18575	1.35944	0.69295	0.54599	0.94471	0.00000	0.00000	0.87544
+0.00000	0.95343	0.00000	0.00000	0.00000	0.00000	0.00000	0.00000	1.08457	0.69850
+
+-----------------Unscheduled coflows = [1,2,3,4,5,6,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 7.4740
+Coflows using b: Sb = [2,4,6,8,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.4750
+	on link 4: psi = 2.5372*(4.1029-7.4740) = -8.5529
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0661
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-5.6043) = -1.3143
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.9545
+
+Decision: reject coflow 4 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,6,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 6.1146
+Coflows using b: Sb = [2,6,8,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.4750
+	on link 4: psi = 2.5372*(4.1029-6.1146) = -5.1038
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0661
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-4.2448) = -0.1242
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.9545
+
+Decision: reject coflow 8 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,6,7,9,10]-----------------
+Bottleneck is 4 with completion time 5.0580
+Coflows using b: Sb = [2,6,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.4750
+	on link 4: psi = 2.5372*(4.1029-5.0580) = -2.4231
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0661
+	on link 8: psi = 0.5571*(4.1029-3.4239) = 0.3783
+	on link 9: psi = 0.8754*(4.1029-4.2448) = -0.1242
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.9545
+
+Decision: reject coflow 6 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,7,9,10]-----------------
+Bottleneck is 4 with completion time 4.5120
+Coflows using b: Sb = [2,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.4750
+	on link 4: psi = 2.5372*(4.1029-4.5120) = -1.0378
+	on link 6: psi = 0.9632*(4.1029-2.3426) = 1.6956
+	on link 8: psi = 0.5571*(4.1029-3.4239) = 0.3783
+	on link 9: psi = 0.8754*(4.1029-3.6988) = 0.3538
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.9545
+
+Decision: reject coflow 9 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,7,10]-----------------
+Bottleneck is 3 with completion time 4.3410
+Coflows using b: Sb = [1,2,3,5,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-4.3410) = -2.4023
+	on link 9: psi = 0.9447*(1.7981-3.6988) = -1.7956
+
+Decision: reject coflow 5 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [1,2,3,7,10]-----------------
+Bottleneck is 3 with completion time 3.6782
+Coflows using b: Sb = [1,2,3,7]
+Coflow 2 can be scheduled as the last one on link 3
+
+-----------------Unscheduled coflows = [1,3,7,10]-----------------
+Bottleneck is 3 with completion time 3.2512
+Coflows using b: Sb = [1,3,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-3.2512) = -1.3727
+	on link 9: psi = 0.9447*(1.7981-3.0059) = -1.1410
+
+Decision: reject coflow 3 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [1,7,10]-----------------
+Bottleneck is 4 with completion time 2.5372
+Coflows using b: Sb = [10]
+Coflow 10 can be scheduled as the last one on link 4
+
+-----------------Unscheduled coflows = [1,7]-----------------
+Bottleneck is 3 with completion time 2.0654
+Coflows using b: Sb = [1,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-2.0654) = -0.2525
+	on link 9: psi = 0.9447*(1.7981-0.9447) = 0.8062
+
+Decision: reject coflow 1 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [7]-----------------
+Bottleneck is 9 with completion time 0.9447
+Coflows using b: Sb = [7]
+Coflow 7 can be scheduled as the last one on link 9
+sigma = [7,1,10,3,2,5,9,6,8,4]
+sigma* = [1,3,5,9,6,8,4]
+
+RemoveLateCoflow: consider coflow 1: cct = 2.0654, deadline = 1.2493
+Coflow 1 is definitely rejected
+
+RemoveLateCoflow: consider coflow 3: cct = 3.0059, deadline = 1.7192
+Coflow 3 is definitely rejected
+
+RemoveLateCoflow: consider coflow 5: cct = 3.4239, deadline = 1.2989
+Coflow 5 is definitely rejected
+
+RemoveLateCoflow: consider coflow 9: cct = 4.5120, deadline = 1.0877
+Coflow 9 is definitely rejected
+
+RemoveLateCoflow: consider coflow 6: cct = 3.9734, deadline = 2.0927
+Coflow 6 is definitely rejected
+
+RemoveLateCoflow: consider coflow 8: cct = 4.4840, deadline = 1.6627
+Coflow 8 is definitely rejected
+
+RemoveLateCoflow: consider coflow 4: cct = 4.7869, deadline = 2.1457
+Coflow 4 is definitely rejected
+
+EXECUTION OF DCOFLOW ALGORITHM (variant: 'dcoflow_dp')
+Processing time matrix D: [n_links * n_coflow]
+0.00000	1.77069	0.00000	0.00000	0.92242	0.00000	0.00000	0.00000	0.00000	0.55709
+0.00000	0.52645	0.00000	0.00000	0.73087	1.64609	0.00000	0.00000	0.00000	0.00000
+1.12073	0.42698	1.18575	0.00000	0.66288	0.00000	0.94471	0.00000	0.00000	0.00000
+0.00000	0.89026	0.00000	1.35944	0.00000	0.54599	0.00000	1.05659	1.08457	2.53715
+0.00000	0.00000	0.00000	0.00000	0.69295	0.83995	0.00000	0.00000	0.00000	0.00000
+0.00000	0.71652	0.00000	0.00000	0.66288	1.69173	0.00000	0.00000	0.00000	0.96321
+1.12073	0.00000	0.00000	0.00000	0.73087	0.79431	0.00000	0.00000	0.00000	0.00000
+0.00000	1.94443	0.00000	0.00000	0.92242	0.00000	0.00000	1.05659	0.00000	0.55709
+0.00000	0.00000	1.18575	1.35944	0.69295	0.54599	0.94471	0.00000	0.00000	0.87544
+0.00000	0.95343	0.00000	0.00000	0.00000	0.00000	0.00000	0.00000	1.08457	0.69850
+
+-----------------Unscheduled coflows = [1,2,3,4,5,6,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 7.4740
+Coflows using b: Sb = [2,4,6,8,9,10]
+Dynamic programming: W = 8
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+1.77069	0.00000	0.00000	0.00000	0.00000	0.55709
+0.52645	0.00000	1.64609	0.00000	0.00000	0.00000
+0.42698	0.00000	0.00000	0.00000	0.00000	0.00000
+0.89026	1.35944	0.54599	1.05659	1.08457	2.53715
+0.00000	0.00000	0.83995	0.00000	0.00000	0.00000
+0.71652	0.00000	1.69173	0.00000	0.00000	0.96321
+0.00000	0.00000	0.79431	0.00000	0.00000	0.00000
+1.94443	0.00000	0.00000	1.05659	0.00000	0.55709
+0.00000	1.35944	0.54599	0.00000	0.00000	0.87544
+0.95343	0.00000	0.00000	0.00000	1.08457	0.69850
+
+Iteration 1 of dynamic programming (coflow 9),  Sb = [2,4,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	1.08	Inf	Inf	Inf	Inf	Inf	Inf	Inf	
+	S={}	{9}	{}	{}	{}	{}	{}	{}	{}	
+Iteration 2 of dynamic programming (coflow 8),  Sb = [2,4,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	1.08	1.06	Inf	Inf	Inf	Inf	Inf	Inf	
+	S={}	{9}	{8}	{}	{}	{}	{}	{}	{}	
+Iteration 3 of dynamic programming (coflow 6),  Sb = [2,4,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	1.08	0.55	1.63	1.60	Inf	Inf	Inf	Inf	
+	S={}	{9}	{6}	{9,6}	{8,6}	{}	{}	{}	{}	
+Iteration 4 of dynamic programming (coflow 4),  Sb = [2,4,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	1.08	0.55	1.63	1.60	Inf	Inf	Inf	Inf	
+	S={}	{9}	{6}	{9,6}	{8,6}	{}	{}	{}	{}	
+Iteration 5 of dynamic programming (coflow 2),  Sb = [2,4,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	0.89	0.55	1.44	1.60	2.49	Inf	Inf	Inf	
+	S={}	{2}	{6}	{6,2}	{8,6}	{8,6,2}	{}	{}	{}	
+Iteration 6 of dynamic programming (coflow 10),  Sb = [2,4,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	0.89	0.55	1.44	1.60	2.49	Inf	Inf	Inf	
+	S={}	{2}	{6}	{6,2}	{8,6}	{8,6,2}	{}	{}	{}	
+Max weight = 5
+Accepted coflows: [8,6,2]
+Rejected coflows: [4,9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.0000
+	on link 4: psi = 2.5372*(4.1029-7.4740) = -8.5529
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0000
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-5.6043) = -1.3143
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.0000
+
+Decision: reject coflow 4 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,6,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 6.1146
+Coflows using b: Sb = [2,6,8,9,10]
+Dynamic programming: W = 7
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+1.77069	0.00000	0.00000	0.00000	0.55709
+0.52645	1.64609	0.00000	0.00000	0.00000
+0.42698	0.00000	0.00000	0.00000	0.00000
+0.89026	0.54599	1.05659	1.08457	2.53715
+0.00000	0.83995	0.00000	0.00000	0.00000
+0.71652	1.69173	0.00000	0.00000	0.96321
+0.00000	0.79431	0.00000	0.00000	0.00000
+1.94443	0.00000	1.05659	0.00000	0.55709
+0.00000	0.54599	0.00000	0.00000	0.87544
+0.95343	0.00000	0.00000	1.08457	0.69850
+
+Iteration 1 of dynamic programming (coflow 9),  Sb = [2,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	1.08	Inf	Inf	Inf	Inf	Inf	Inf	
+	S={}	{9}	{}	{}	{}	{}	{}	{}	
+Iteration 2 of dynamic programming (coflow 8),  Sb = [2,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	1.08	1.06	Inf	Inf	Inf	Inf	Inf	
+	S={}	{9}	{8}	{}	{}	{}	{}	{}	
+Iteration 3 of dynamic programming (coflow 6),  Sb = [2,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	1.08	0.55	1.63	1.60	Inf	Inf	Inf	
+	S={}	{9}	{6}	{9,6}	{8,6}	{}	{}	{}	
+Iteration 4 of dynamic programming (coflow 2),  Sb = [2,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	0.89	0.55	1.44	1.60	2.49	Inf	Inf	
+	S={}	{2}	{6}	{6,2}	{8,6}	{8,6,2}	{}	{}	
+Iteration 5 of dynamic programming (coflow 10),  Sb = [2,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	0.89	0.55	1.44	1.60	2.49	Inf	Inf	
+	S={}	{2}	{6}	{6,2}	{8,6}	{8,6,2}	{}	{}	
+Max weight = 5
+Accepted coflows: [8,6,2]
+Rejected coflows: [9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.0000
+	on link 4: psi = 2.5372*(4.1029-6.1146) = -5.1038
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0000
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-4.2448) = -0.1242
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.0000
+
+Decision: reject coflow 9 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,6,7,8,10]-----------------
+Bottleneck is 4 with completion time 5.0300
+Coflows using b: Sb = [2,6,8,10]
+Dynamic programming: W = 6
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+1.77069	0.00000	0.00000	0.55709
+0.52645	1.64609	0.00000	0.00000
+0.42698	0.00000	0.00000	0.00000
+0.89026	0.54599	1.05659	2.53715
+0.00000	0.83995	0.00000	0.00000
+0.71652	1.69173	0.00000	0.96321
+0.00000	0.79431	0.00000	0.00000
+1.94443	0.00000	1.05659	0.55709
+0.00000	0.54599	0.00000	0.87544
+0.95343	0.00000	0.00000	0.69850
+
+Iteration 1 of dynamic programming (coflow 8),  Sb = [2,6,8,10]
+	w=0	1	2	3	4	5	6	
+	P=0.00	Inf	1.06	Inf	Inf	Inf	Inf	
+	S={}	{}	{8}	{}	{}	{}	{}	
+Iteration 2 of dynamic programming (coflow 6),  Sb = [2,6,8,10]
+	w=0	1	2	3	4	5	6	
+	P=0.00	Inf	0.55	Inf	1.60	Inf	Inf	
+	S={}	{}	{6}	{}	{8,6}	{}	{}	
+Iteration 3 of dynamic programming (coflow 2),  Sb = [2,6,8,10]
+	w=0	1	2	3	4	5	6	
+	P=0.00	0.89	0.55	1.44	1.60	2.49	Inf	
+	S={}	{2}	{6}	{6,2}	{8,6}	{8,6,2}	{}	
+Iteration 4 of dynamic programming (coflow 10),  Sb = [2,6,8,10]
+	w=0	1	2	3	4	5	6	
+	P=0.00	0.89	0.55	1.44	1.60	2.49	Inf	
+	S={}	{2}	{6}	{6,2}	{8,6}	{8,6,2}	{}	
+Max weight = 5
+Accepted coflows: [8,6,2]
+Rejected coflows: [10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.0000
+	on link 4: psi = 2.5372*(4.1029-5.0300) = -2.3521
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0000
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-4.2448) = -0.1242
+	on link 10: psi = 0.6985*(4.1029-1.6519) = 0.0000
+
+Decision: reject coflow 10 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,6,7,8]-----------------
+Bottleneck is 3 with completion time 4.3410
+Coflows using b: Sb = [1,2,3,5,7]
+Dynamic programming: W = 7
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+0.00000	1.77069	0.00000	0.92242	0.00000
+0.00000	0.52645	0.00000	0.73087	0.00000
+1.12073	0.42698	1.18575	0.66288	0.94471
+0.00000	0.89026	0.00000	0.00000	0.00000
+0.00000	0.00000	0.00000	0.69295	0.00000
+0.00000	0.71652	0.00000	0.66288	0.00000
+1.12073	0.00000	0.00000	0.73087	0.00000
+0.00000	1.94443	0.00000	0.92242	0.00000
+0.00000	0.00000	1.18575	0.69295	0.94471
+0.00000	0.95343	0.00000	0.00000	0.00000
+
+Iteration 1 of dynamic programming (coflow 1),  Sb = [1,2,3,5,7]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	Inf	1.12	Inf	Inf	Inf	Inf	Inf	
+	S={}	{}	{1}	{}	{}	{}	{}	{}	
+Iteration 2 of dynamic programming (coflow 5),  Sb = [1,2,3,5,7]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	0.66	1.12	Inf	Inf	Inf	Inf	Inf	
+	S={}	{5}	{1}	{}	{}	{}	{}	{}	
+Iteration 3 of dynamic programming (coflow 3),  Sb = [1,2,3,5,7]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	0.66	1.12	Inf	Inf	Inf	Inf	Inf	
+	S={}	{5}	{1}	{}	{}	{}	{}	{}	
+Iteration 4 of dynamic programming (coflow 7),  Sb = [1,2,3,5,7]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	0.66	1.12	Inf	Inf	Inf	Inf	Inf	
+	S={}	{5}	{1}	{}	{}	{}	{}	{}	
+Iteration 5 of dynamic programming (coflow 2),  Sb = [1,2,3,5,7]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	0.43	1.09	1.55	Inf	Inf	Inf	Inf	
+	S={}	{2}	{5,2}	{1,2}	{}	{}	{}	{}	
+Max weight = 3
+Accepted coflows: [1,2]
+Rejected coflows: [3,5,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-4.3410) = -2.4023
+	on link 9: psi = 0.9447*(1.7981-3.3694) = -1.4844
+
+Decision: reject coflow 5 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [1,2,3,6,7,8]-----------------
+Bottleneck is 3 with completion time 3.6782
+Coflows using b: Sb = [1,2,3,7]
+Coflow 2 can be scheduled as the last one on link 3
+
+-----------------Unscheduled coflows = [1,3,6,7,8]-----------------
+Bottleneck is 3 with completion time 3.2512
+Coflows using b: Sb = [1,3,7]
+Dynamic programming: W = 5
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+0.00000	0.00000	0.00000
+0.00000	0.00000	0.00000
+1.12073	1.18575	0.94471
+0.00000	0.00000	0.00000
+0.00000	0.00000	0.00000
+0.00000	0.00000	0.00000
+1.12073	0.00000	0.00000
+0.00000	0.00000	0.00000
+0.00000	1.18575	0.94471
+0.00000	0.00000	0.00000
+
+Iteration 1 of dynamic programming (coflow 1),  Sb = [1,3,7]
+	w=0	1	2	3	4	5	
+	P=0.00	Inf	1.12	Inf	Inf	Inf	
+	S={}	{}	{1}	{}	{}	{}	
+Iteration 2 of dynamic programming (coflow 3),  Sb = [1,3,7]
+	w=0	1	2	3	4	5	
+	P=0.00	Inf	1.12	Inf	Inf	Inf	
+	S={}	{}	{1}	{}	{}	{}	
+Iteration 3 of dynamic programming (coflow 7),  Sb = [1,3,7]
+	w=0	1	2	3	4	5	
+	P=0.00	0.94	1.12	Inf	Inf	Inf	
+	S={}	{7}	{1}	{}	{}	{}	
+Max weight = 2
+Accepted coflows: [1]
+Rejected coflows: [3,7]
+
+RejectCoflow: considering coflow 7 with deadline 1.7981
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 0.9447*(1.7981-3.2512) = -1.3727
+	on link 9: psi = 0.9447*(1.7981-2.6764) = -0.8297
+
+Decision: reject coflow 7 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [1,3,6,8]-----------------
+Bottleneck is 3 with completion time 2.3065
+Coflows using b: Sb = [1,3]
+Dynamic programming: W = 4
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+0.00000	0.00000
+0.00000	0.00000
+1.12073	1.18575
+0.00000	0.00000
+0.00000	0.00000
+0.00000	0.00000
+1.12073	0.00000
+0.00000	0.00000
+0.00000	1.18575
+0.00000	0.00000
+
+Iteration 1 of dynamic programming (coflow 1),  Sb = [1,3]
+	w=0	1	2	3	4	
+	P=0.00	Inf	1.12	Inf	Inf	
+	S={}	{}	{1}	{}	{}	
+Iteration 2 of dynamic programming (coflow 3),  Sb = [1,3]
+	w=0	1	2	3	4	
+	P=0.00	Inf	1.12	Inf	Inf	
+	S={}	{}	{1}	{}	{}	
+Max weight = 2
+Accepted coflows: [1]
+Rejected coflows: [3]
+
+RejectCoflow: considering coflow 3 with deadline 1.7192
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 1.1857*(1.7192-2.3065) = -0.3482
+	on link 9: psi = 1.1857*(1.7192-1.7317) = -0.0074
+
+Decision: reject coflow 3 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [1,6,8]-----------------
+Bottleneck is 7 with completion time 1.9150
+Coflows using b: Sb = [1,6]
+Coflow 6 can be scheduled as the last one on link 7
+
+-----------------Unscheduled coflows = [1,8]-----------------
+Bottleneck is 7 with completion time 1.1207
+Coflows using b: Sb = [1]
+Coflow 1 can be scheduled as the last one on link 7
+
+-----------------Unscheduled coflows = [8]-----------------
+Bottleneck is 8 with completion time 1.0566
+Coflows using b: Sb = [8]
+Coflow 8 can be scheduled as the last one on link 8
+sigma = [8,1,6,3,7,2,5,10,9,4]
+sigma* = [3,7,5,10,9,4]
+
+RemoveLateCoflow: consider coflow 3: cct = 2.3065, deadline = 1.7192
+Coflow 3 is definitely rejected
+
+RemoveLateCoflow: consider coflow 7: cct = 2.0654, deadline = 1.7981
+Coflow 7 is definitely rejected
+
+RemoveLateCoflow: consider coflow 5: cct = 3.9234, deadline = 1.2989
+Coflow 5 is definitely rejected
+
+RemoveLateCoflow: consider coflow 10: cct = 5.0300, deadline = 4.1029
+Coflow 10 is definitely rejected
+
+RemoveLateCoflow: consider coflow 9: cct = 3.5774, deadline = 1.0877
+Coflow 9 is definitely rejected
+
+RemoveLateCoflow: consider coflow 4: cct = 3.8523, deadline = 2.1457
+Coflow 4 is definitely rejected
+
+EXECUTION OF DCOFLOW ALGORITHM (variant: 'dcoflow_mh')
+Processing time matrix D: [n_links * n_coflow]
+0.00000	1.77069	0.00000	0.00000	0.92242	0.00000	0.00000	0.00000	0.00000	0.55709
+0.00000	0.52645	0.00000	0.00000	0.73087	1.64609	0.00000	0.00000	0.00000	0.00000
+1.12073	0.42698	1.18575	0.00000	0.66288	0.00000	0.94471	0.00000	0.00000	0.00000
+0.00000	0.89026	0.00000	1.35944	0.00000	0.54599	0.00000	1.05659	1.08457	2.53715
+0.00000	0.00000	0.00000	0.00000	0.69295	0.83995	0.00000	0.00000	0.00000	0.00000
+0.00000	0.71652	0.00000	0.00000	0.66288	1.69173	0.00000	0.00000	0.00000	0.96321
+1.12073	0.00000	0.00000	0.00000	0.73087	0.79431	0.00000	0.00000	0.00000	0.00000
+0.00000	1.94443	0.00000	0.00000	0.92242	0.00000	0.00000	1.05659	0.00000	0.55709
+0.00000	0.00000	1.18575	1.35944	0.69295	0.54599	0.94471	0.00000	0.00000	0.87544
+0.00000	0.95343	0.00000	0.00000	0.00000	0.00000	0.00000	0.00000	1.08457	0.69850
+
+-----------------Unscheduled coflows = [1,2,3,4,5,6,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 7.4740
+Coflows using b: Sb = [2,4,6,8,9,10]
+
+Run Moore-Hodgson on link 4 with coflows [2,4,6,8,9,10]
+	accepted coflows: S_{4} = [8,6,2]
+	rejected coflows: E_{4} = [9,4,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.0000
+	on link 4: psi = 2.5372*(4.1029-7.4740) = -8.5529
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0000
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-5.6043) = -1.3143
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.0000
+
+Decision: reject coflow 4 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,6,7,8,9,10]-----------------
+Bottleneck is 4 with completion time 6.1146
+Coflows using b: Sb = [2,6,8,9,10]
+
+Run Moore-Hodgson on link 4 with coflows [2,6,8,9,10]
+	accepted coflows: S_{4} = [8,6,2]
+	rejected coflows: E_{4} = [9,10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.0000
+	on link 4: psi = 2.5372*(4.1029-6.1146) = -5.1038
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0000
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-4.2448) = -0.1242
+	on link 10: psi = 0.6985*(4.1029-2.7365) = 0.0000
+
+Decision: reject coflow 9 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,6,7,8,10]-----------------
+Bottleneck is 4 with completion time 5.0300
+Coflows using b: Sb = [2,6,8,10]
+
+Run Moore-Hodgson on link 4 with coflows [2,6,8,10]
+	accepted coflows: S_{4} = [8,6,2]
+	rejected coflows: E_{4} = [10]
+
+RejectCoflow: considering coflow 10 with deadline 4.1029
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 1: psi = 0.5571*(4.1029-3.2502) = 0.0000
+	on link 4: psi = 2.5372*(4.1029-5.0300) = -2.3521
+	on link 6: psi = 0.9632*(4.1029-4.0343) = 0.0000
+	on link 8: psi = 0.5571*(4.1029-4.4805) = -0.2104
+	on link 9: psi = 0.8754*(4.1029-4.2448) = -0.1242
+	on link 10: psi = 0.6985*(4.1029-1.6519) = 0.0000
+
+Decision: reject coflow 10 among those using bottleneck 4
+
+-----------------Unscheduled coflows = [1,2,3,5,6,7,8]-----------------
+Bottleneck is 3 with completion time 4.3410
+Coflows using b: Sb = [1,2,3,5,7]
+
+Run Moore-Hodgson on link 3 with coflows [1,2,3,5,7]
+	accepted coflows: S_{3} = [5,7,2]
+	rejected coflows: E_{3} = [1,3]
+
+RejectCoflow: considering coflow 3 with deadline 1.7192
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 1.1857*(1.7192-4.3410) = -3.1088
+	on link 9: psi = 1.1857*(1.7192-3.3694) = -1.9567
+
+Decision: reject coflow 3 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [1,2,5,6,7,8]-----------------
+Bottleneck is 8 with completion time 3.9234
+Coflows using b: Sb = [2,5,8]
+
+Run Moore-Hodgson on link 8 with coflows [2,5,8]
+	accepted coflows: S_{8} = [5,2]
+	rejected coflows: E_{8} = [8]
+
+RejectCoflow: considering coflow 8 with deadline 1.6627
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 4: psi = 1.0566*(1.6627-2.4928) = -0.8771
+	on link 8: psi = 1.0566*(1.6627-3.9234) = -2.3886
+
+Decision: reject coflow 8 among those using bottleneck 8
+
+-----------------Unscheduled coflows = [1,2,5,6,7]-----------------
+Bottleneck is 3 with completion time 3.1553
+Coflows using b: Sb = [1,2,5,7]
+Coflow 2 can be scheduled as the last one on link 3
+
+-----------------Unscheduled coflows = [1,5,6,7]-----------------
+Bottleneck is 3 with completion time 2.7283
+Coflows using b: Sb = [1,5,7]
+
+Run Moore-Hodgson on link 3 with coflows [1,5,7]
+	accepted coflows: S_{3} = [5,7]
+	rejected coflows: E_{3} = [1]
+
+RejectCoflow: considering coflow 1 with deadline 1.2493
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 3: psi = 1.1207*(1.2493-2.7283) = -1.6576
+	on link 7: psi = 1.1207*(1.2493-2.6459) = -1.5652
+
+Decision: reject coflow 1 among those using bottleneck 3
+
+-----------------Unscheduled coflows = [5,6,7]-----------------
+Bottleneck is 2 with completion time 2.3770
+Coflows using b: Sb = [5,6]
+
+Run Moore-Hodgson on link 2 with coflows [5,6]
+	accepted coflows: S_{2} = [5]
+	rejected coflows: E_{2} = [6]
+
+RejectCoflow: considering coflow 6 with deadline 2.0927
+Calculate psi_(l,k') = p_{l,k'}*(T_k'-sum_{k in S_b} p_{l,k})
+	on link 2: psi = 1.6461*(2.0927-2.3770) = -0.4679
+	on link 4: psi = 0.5460*(2.0927-0.5460) = 0.0000
+	on link 5: psi = 0.8399*(2.0927-1.5329) = 0.0000
+	on link 6: psi = 1.6917*(2.0927-2.3546) = -0.4431
+	on link 7: psi = 0.7943*(2.0927-1.5252) = 0.0000
+	on link 9: psi = 0.5460*(2.0927-2.1836) = -0.0497
+
+Decision: reject coflow 6 among those using bottleneck 2
+
+-----------------Unscheduled coflows = [5,7]-----------------
+Bottleneck is 9 with completion time 1.6377
+Coflows using b: Sb = [5,7]
+Coflow 7 can be scheduled as the last one on link 9
+
+-----------------Unscheduled coflows = [5]-----------------
+Bottleneck is 1 with completion time 0.9224
+Coflows using b: Sb = [5]
+Coflow 5 can be scheduled as the last one on link 1
+sigma = [5,7,6,1,2,8,3,10,9,4]
+sigma* = [6,1,8,3,10,9,4]
+
+RemoveLateCoflow: consider coflow 6: cct = 2.3770, deadline = 2.0927
+Coflow 6 is definitely rejected
+
+RemoveLateCoflow: consider coflow 1: cct = 2.7283, deadline = 1.2493
+Coflow 1 is definitely rejected
+
+RemoveLateCoflow: consider coflow 8: cct = 3.9234, deadline = 1.6627
+Coflow 8 is definitely rejected
+
+RemoveLateCoflow: consider coflow 3: cct = 3.2203, deadline = 1.7192
+Coflow 3 is definitely rejected
+
+RemoveLateCoflow: consider coflow 10: cct = 3.4274, deadline = 4.1029
+
+RemoveLateCoflow: consider coflow 9: cct = 4.5120, deadline = 1.0877
+Coflow 9 is definitely rejected
+
+RemoveLateCoflow: consider coflow 4: cct = 4.7869, deadline = 2.1457
+Coflow 4 is definitely rejected
+
+EXECUTE CS-MHA ALGORITHM
+
+Processing time matrix D: [n_links * n_coflow]
+0.00000	1.77069	0.00000	0.00000	0.92242	0.00000	0.00000	0.00000	0.00000	0.55709
+0.00000	0.52645	0.00000	0.00000	0.73087	1.64609	0.00000	0.00000	0.00000	0.00000
+1.12073	0.42698	1.18575	0.00000	0.66288	0.00000	0.94471	0.00000	0.00000	0.00000
+0.00000	0.89026	0.00000	1.35944	0.00000	0.54599	0.00000	1.05659	1.08457	2.53715
+0.00000	0.00000	0.00000	0.00000	0.69295	0.83995	0.00000	0.00000	0.00000	0.00000
+0.00000	0.71652	0.00000	0.00000	0.66288	1.69173	0.00000	0.00000	0.00000	0.96321
+1.12073	0.00000	0.00000	0.00000	0.73087	0.79431	0.00000	0.00000	0.00000	0.00000
+0.00000	1.94443	0.00000	0.00000	0.92242	0.00000	0.00000	1.05659	0.00000	0.55709
+0.00000	0.00000	1.18575	1.35944	0.69295	0.54599	0.94471	0.00000	0.00000	0.87544
+0.00000	0.95343	0.00000	0.00000	0.00000	0.00000	0.00000	0.00000	1.08457	0.69850
+
+
+Run Moore-Hodgson on link 1 with coflows [1,2,3,4,5,6,7,8,9,10]
+	accepted coflows: S_{1} = [5,2,10]
+	rejected coflows: E_{1} = []
+
+Run Moore-Hodgson on link 2 with coflows [1,2,3,4,5,6,7,8,9,10]
+	accepted coflows: S_{2} = [5,2]
+	rejected coflows: E_{2} = [6]
+
+Run Moore-Hodgson on link 3 with coflows [1,2,3,4,5,6,7,8,9,10]
+	accepted coflows: S_{3} = [5,7,2]
+	rejected coflows: E_{3} = [1,3]
+
+Run Moore-Hodgson on link 4 with coflows [1,2,3,4,5,6,7,8,9,10]
+	accepted coflows: S_{4} = [8,6,2]
+	rejected coflows: E_{4} = [9,4,10]
+
+Run Moore-Hodgson on link 5 with coflows [1,2,3,4,5,6,7,8,9,10]
+	accepted coflows: S_{5} = [5,6]
+	rejected coflows: E_{5} = []
+
+Run Moore-Hodgson on link 6 with coflows [1,2,3,4,5,6,7,8,9,10]
+	accepted coflows: S_{6} = [5,2,10]
+	rejected coflows: E_{6} = [6]
+
+Run Moore-Hodgson on link 7 with coflows [1,2,3,4,5,6,7,8,9,10]
+	accepted coflows: S_{7} = [5,6]
+	rejected coflows: E_{7} = [1]
+
+Run Moore-Hodgson on link 8 with coflows [1,2,3,4,5,6,7,8,9,10]
+	accepted coflows: S_{8} = [5,2,10]
+	rejected coflows: E_{8} = [8]
+
+Run Moore-Hodgson on link 9 with coflows [1,2,3,4,5,6,7,8,9,10]
+	accepted coflows: S_{9} = [5,6,10]
+	rejected coflows: E_{9} = [3,7,4]
+
+Run Moore-Hodgson on link 10 with coflows [1,2,3,4,5,6,7,8,9,10]
+	accepted coflows: S_{10} = [9,2,10]
+	rejected coflows: E_{10} = []
+
+Preliminary results:
+	E_final = union(all E_ell) = [1,3,4,6,7,8,9,10]
+	S_final = S\E_final = [2,5]
+
+Sort S_final in increasing order of deadline (EDD):
+	Deadlines of coflows [5,2] are [1.2989,3.7906] => S_final = [9,2,10]
+
+Sort E_final in increasing order of max_{all ell} vol_{k,ell} / (T_k + epsilon)
+	c1: volume on link [1,2,3,4,5,6,7,8,9,10] are [0,0,1.1207,0,0,0,1.1207,0,0,0]
+		Criteria for c1 = max(c_vols)/(c.deadline + 1e-6)
+						= max(0,0,1.1207,0,0,0,1.1207,0,0,0)/(1.24933 + 1e-6)
+						= 1.12073/(1.24933 + 1e-6)
+						= 0.89707
+	c3: volume on link [1,2,3,4,5,6,7,8,9,10] are [0,0,1.1857,0,0,0,0,0,1.1857,0]
+		Criteria for c3 = max(c_vols)/(c.deadline + 1e-6)
+						= max(0,0,1.1857,0,0,0,0,0,1.1857,0)/(1.71923 + 1e-6)
+						= 1.18575/(1.71923 + 1e-6)
+						= 0.68970
+	c4: volume on link [1,2,3,4,5,6,7,8,9,10] are [0,0,0,1.3594,0,0,0,0,1.3594,0]
+		Criteria for c4 = max(c_vols)/(c.deadline + 1e-6)
+						= max(0,0,0,1.3594,0,0,0,0,1.3594,0)/(2.14573 + 1e-6)
+						= 1.35944/(2.14573 + 1e-6)
+						= 0.63356
+	c6: volume on link [1,2,3,4,5,6,7,8,9,10] are [0,1.6461,0,0.54599,0.83995,1.6917,0.79431,0,0.54599,0]
+		Criteria for c6 = max(c_vols)/(c.deadline + 1e-6)
+						= max(0,1.6461,0,0.54599,0.83995,1.6917,0.79431,0,0.54599,0)/(2.09271 + 1e-6)
+						= 1.69173/(2.09271 + 1e-6)
+						= 0.80839
+	c7: volume on link [1,2,3,4,5,6,7,8,9,10] are [0,0,0.94471,0,0,0,0,0,0.94471,0]
+		Criteria for c7 = max(c_vols)/(c.deadline + 1e-6)
+						= max(0,0,0.94471,0,0,0,0,0,0.94471,0)/(1.79814 + 1e-6)
+						= 0.94471/(1.79814 + 1e-6)
+						= 0.52538
+	c8: volume on link [1,2,3,4,5,6,7,8,9,10] are [0,0,0,1.0566,0,0,0,1.0566,0,0]
+		Criteria for c8 = max(c_vols)/(c.deadline + 1e-6)
+						= max(0,0,0,1.0566,0,0,0,1.0566,0,0)/(1.66274 + 1e-6)
+						= 1.05659/(1.66274 + 1e-6)
+						= 0.63545
+	c9: volume on link [1,2,3,4,5,6,7,8,9,10] are [0,0,0,1.0846,0,0,0,0,0,1.0846]
+		Criteria for c9 = max(c_vols)/(c.deadline + 1e-6)
+						= max(0,0,0,1.0846,0,0,0,0,0,1.0846)/(1.08769 + 1e-6)
+						= 1.08457/(1.08769 + 1e-6)
+						= 0.99713
+	c10: volume on link [1,2,3,4,5,6,7,8,9,10] are [0.55709,0,0,2.5372,0,0.96321,0,0.55709,0.87544,0.6985]
+		Criteria for c10 = max(c_vols)/(c.deadline + 1e-6)
+						= max(0.55709,0,0,2.5372,0,0.96321,0,0.55709,0.87544,0.6985)/(4.10294 + 1e-6)
+						= 2.53715/(4.10294 + 1e-6)
+						= 0.61837
+
+Finally:
+	S_final = [5,2], E_final = [7,10,4,8,3,6,1,9], sigma = [5,2,7,10,4,8,3,6,1,9]
+
+EXECUTE CS-MHA ALGORITHM
+
+Processing time matrix D: [n_links * n_coflow]
+0.00000	1.77069	0.00000	0.00000	0.92242	0.00000	0.00000	0.00000	0.00000	0.55709
+0.00000	0.52645	0.00000	0.00000	0.73087	1.64609	0.00000	0.00000	0.00000	0.00000
+1.12073	0.42698	1.18575	0.00000	0.66288	0.00000	0.94471	0.00000	0.00000	0.00000
+0.00000	0.89026	0.00000	1.35944	0.00000	0.54599	0.00000	1.05659	1.08457	2.53715
+0.00000	0.00000	0.00000	0.00000	0.69295	0.83995	0.00000	0.00000	0.00000	0.00000
+0.00000	0.71652	0.00000	0.00000	0.66288	1.69173	0.00000	0.00000	0.00000	0.96321
+1.12073	0.00000	0.00000	0.00000	0.73087	0.79431	0.00000	0.00000	0.00000	0.00000
+0.00000	1.94443	0.00000	0.00000	0.92242	0.00000	0.00000	1.05659	0.00000	0.55709
+0.00000	0.00000	1.18575	1.35944	0.69295	0.54599	0.94471	0.00000	0.00000	0.87544
+0.00000	0.95343	0.00000	0.00000	0.00000	0.00000	0.00000	0.00000	1.08457	0.69850
+
+Dynamic programming: W = 3
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+1.77069	0.92242	0.55709
+0.52645	0.73087	0.00000
+0.42698	0.66288	0.00000
+0.89026	0.00000	2.53715
+0.00000	0.69295	0.00000
+0.71652	0.66288	0.96321
+0.00000	0.73087	0.00000
+1.94443	0.92242	0.55709
+0.00000	0.69295	0.87544
+0.95343	0.00000	0.69850
+
+Iteration 1 of dynamic programming (coflow 5),  Sb = [2,5,10]
+	w=0	1	2	3	
+	P=0.00	0.92	Inf	Inf	
+	S={}	{5}	{}	{}	
+Iteration 2 of dynamic programming (coflow 2),  Sb = [2,5,10]
+	w=0	1	2	3	
+	P=0.00	0.92	2.69	Inf	
+	S={}	{5}	{5,2}	{}	
+Iteration 3 of dynamic programming (coflow 10),  Sb = [2,5,10]
+	w=0	1	2	3	
+	P=0.00	0.56	1.48	3.25	
+	S={}	{10}	{5,10}	{5,2,10}	
+Max weight = 3
+Accepted coflows: [5,2,10]
+Rejected coflows: []
+Dynamic programming: W = 4
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+1.77069	0.92242	0.00000
+0.52645	0.73087	1.64609
+0.42698	0.66288	0.00000
+0.89026	0.00000	0.54599
+0.00000	0.69295	0.83995
+0.71652	0.66288	1.69173
+0.00000	0.73087	0.79431
+1.94443	0.92242	0.00000
+0.00000	0.69295	0.54599
+0.95343	0.00000	0.00000
+
+Iteration 1 of dynamic programming (coflow 5),  Sb = [2,5,6]
+	w=0	1	2	3	4	
+	P=0.00	0.73	Inf	Inf	Inf	
+	S={}	{5}	{}	{}	{}	
+Iteration 2 of dynamic programming (coflow 6),  Sb = [2,5,6]
+	w=0	1	2	3	4	
+	P=0.00	0.73	1.65	Inf	Inf	
+	S={}	{5}	{6}	{}	{}	
+Iteration 3 of dynamic programming (coflow 2),  Sb = [2,5,6]
+	w=0	1	2	3	4	
+	P=0.00	0.53	1.26	2.17	Inf	
+	S={}	{2}	{5,2}	{6,2}	{}	
+Max weight = 3
+Accepted coflows: [6,2]
+Rejected coflows: [5]
+Dynamic programming: W = 7
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+0.00000	1.77069	0.00000	0.92242	0.00000
+0.00000	0.52645	0.00000	0.73087	0.00000
+1.12073	0.42698	1.18575	0.66288	0.94471
+0.00000	0.89026	0.00000	0.00000	0.00000
+0.00000	0.00000	0.00000	0.69295	0.00000
+0.00000	0.71652	0.00000	0.66288	0.00000
+1.12073	0.00000	0.00000	0.73087	0.00000
+0.00000	1.94443	0.00000	0.92242	0.00000
+0.00000	0.00000	1.18575	0.69295	0.94471
+0.00000	0.95343	0.00000	0.00000	0.00000
+
+Iteration 1 of dynamic programming (coflow 1),  Sb = [1,2,3,5,7]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	Inf	1.12	Inf	Inf	Inf	Inf	Inf	
+	S={}	{}	{1}	{}	{}	{}	{}	{}	
+Iteration 2 of dynamic programming (coflow 5),  Sb = [1,2,3,5,7]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	0.66	1.12	Inf	Inf	Inf	Inf	Inf	
+	S={}	{5}	{1}	{}	{}	{}	{}	{}	
+Iteration 3 of dynamic programming (coflow 3),  Sb = [1,2,3,5,7]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	0.66	1.12	Inf	Inf	Inf	Inf	Inf	
+	S={}	{5}	{1}	{}	{}	{}	{}	{}	
+Iteration 4 of dynamic programming (coflow 7),  Sb = [1,2,3,5,7]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	0.66	1.12	Inf	Inf	Inf	Inf	Inf	
+	S={}	{5}	{1}	{}	{}	{}	{}	{}	
+Iteration 5 of dynamic programming (coflow 2),  Sb = [1,2,3,5,7]
+	w=0	1	2	3	4	5	6	7	
+	P=0.00	0.43	1.09	1.55	Inf	Inf	Inf	Inf	
+	S={}	{2}	{5,2}	{1,2}	{}	{}	{}	{}	
+Max weight = 3
+Accepted coflows: [1,2]
+Rejected coflows: [3,5,7]
+Dynamic programming: W = 8
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+1.77069	0.00000	0.00000	0.00000	0.00000	0.55709
+0.52645	0.00000	1.64609	0.00000	0.00000	0.00000
+0.42698	0.00000	0.00000	0.00000	0.00000	0.00000
+0.89026	1.35944	0.54599	1.05659	1.08457	2.53715
+0.00000	0.00000	0.83995	0.00000	0.00000	0.00000
+0.71652	0.00000	1.69173	0.00000	0.00000	0.96321
+0.00000	0.00000	0.79431	0.00000	0.00000	0.00000
+1.94443	0.00000	0.00000	1.05659	0.00000	0.55709
+0.00000	1.35944	0.54599	0.00000	0.00000	0.87544
+0.95343	0.00000	0.00000	0.00000	1.08457	0.69850
+
+Iteration 1 of dynamic programming (coflow 9),  Sb = [2,4,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	1.08	Inf	Inf	Inf	Inf	Inf	Inf	Inf	
+	S={}	{9}	{}	{}	{}	{}	{}	{}	{}	
+Iteration 2 of dynamic programming (coflow 8),  Sb = [2,4,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	1.08	1.06	Inf	Inf	Inf	Inf	Inf	Inf	
+	S={}	{9}	{8}	{}	{}	{}	{}	{}	{}	
+Iteration 3 of dynamic programming (coflow 6),  Sb = [2,4,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	1.08	0.55	1.63	1.60	Inf	Inf	Inf	Inf	
+	S={}	{9}	{6}	{9,6}	{8,6}	{}	{}	{}	{}	
+Iteration 4 of dynamic programming (coflow 4),  Sb = [2,4,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	1.08	0.55	1.63	1.60	Inf	Inf	Inf	Inf	
+	S={}	{9}	{6}	{9,6}	{8,6}	{}	{}	{}	{}	
+Iteration 5 of dynamic programming (coflow 2),  Sb = [2,4,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	0.89	0.55	1.44	1.60	2.49	Inf	Inf	Inf	
+	S={}	{2}	{6}	{6,2}	{8,6}	{8,6,2}	{}	{}	{}	
+Iteration 6 of dynamic programming (coflow 10),  Sb = [2,4,6,8,9,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	0.89	0.55	1.44	1.60	2.49	Inf	Inf	Inf	
+	S={}	{2}	{6}	{6,2}	{8,6}	{8,6,2}	{}	{}	{}	
+Max weight = 5
+Accepted coflows: [8,6,2]
+Rejected coflows: [4,9,10]
+Dynamic programming: W = 3
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+0.92242	0.00000
+0.73087	1.64609
+0.66288	0.00000
+0.00000	0.54599
+0.69295	0.83995
+0.66288	1.69173
+0.73087	0.79431
+0.92242	0.00000
+0.69295	0.54599
+0.00000	0.00000
+
+Iteration 1 of dynamic programming (coflow 5),  Sb = [5,6]
+	w=0	1	2	3	
+	P=0.00	0.69	Inf	Inf	
+	S={}	{5}	{}	{}	
+Iteration 2 of dynamic programming (coflow 6),  Sb = [5,6]
+	w=0	1	2	3	
+	P=0.00	0.69	0.84	1.53	
+	S={}	{5}	{6}	{5,6}	
+Max weight = 3
+Accepted coflows: [5,6]
+Rejected coflows: []
+Dynamic programming: W = 5
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+1.77069	0.92242	0.00000	0.55709
+0.52645	0.73087	1.64609	0.00000
+0.42698	0.66288	0.00000	0.00000
+0.89026	0.00000	0.54599	2.53715
+0.00000	0.69295	0.83995	0.00000
+0.71652	0.66288	1.69173	0.96321
+0.00000	0.73087	0.79431	0.00000
+1.94443	0.92242	0.00000	0.55709
+0.00000	0.69295	0.54599	0.87544
+0.95343	0.00000	0.00000	0.69850
+
+Iteration 1 of dynamic programming (coflow 5),  Sb = [2,5,6,10]
+	w=0	1	2	3	4	5	
+	P=0.00	0.66	Inf	Inf	Inf	Inf	
+	S={}	{5}	{}	{}	{}	{}	
+Iteration 2 of dynamic programming (coflow 6),  Sb = [2,5,6,10]
+	w=0	1	2	3	4	5	
+	P=0.00	0.66	1.69	Inf	Inf	Inf	
+	S={}	{5}	{6}	{}	{}	{}	
+Iteration 3 of dynamic programming (coflow 2),  Sb = [2,5,6,10]
+	w=0	1	2	3	4	5	
+	P=0.00	0.66	1.38	2.41	Inf	Inf	
+	S={}	{5}	{5,2}	{6,2}	{}	{}	
+Iteration 4 of dynamic programming (coflow 10),  Sb = [2,5,6,10]
+	w=0	1	2	3	4	5	
+	P=0.00	0.66	1.38	2.34	3.37	Inf	
+	S={}	{5}	{5,2}	{5,2,10}	{6,2,10}	{}	
+Max weight = 4
+Accepted coflows: [6,2,10]
+Rejected coflows: [5]
+Dynamic programming: W = 5
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+0.00000	0.92242	0.00000
+0.00000	0.73087	1.64609
+1.12073	0.66288	0.00000
+0.00000	0.00000	0.54599
+0.00000	0.69295	0.83995
+0.00000	0.66288	1.69173
+1.12073	0.73087	0.79431
+0.00000	0.92242	0.00000
+0.00000	0.69295	0.54599
+0.00000	0.00000	0.00000
+
+Iteration 1 of dynamic programming (coflow 1),  Sb = [1,5,6]
+	w=0	1	2	3	4	5	
+	P=0.00	Inf	1.12	Inf	Inf	Inf	
+	S={}	{}	{1}	{}	{}	{}	
+Iteration 2 of dynamic programming (coflow 5),  Sb = [1,5,6]
+	w=0	1	2	3	4	5	
+	P=0.00	0.73	1.12	Inf	Inf	Inf	
+	S={}	{5}	{1}	{}	{}	{}	
+Iteration 3 of dynamic programming (coflow 6),  Sb = [1,5,6]
+	w=0	1	2	3	4	5	
+	P=0.00	0.73	0.79	1.53	1.92	Inf	
+	S={}	{5}	{6}	{5,6}	{1,6}	{}	
+Max weight = 4
+Accepted coflows: [1,6]
+Rejected coflows: [5]
+Dynamic programming: W = 5
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+1.77069	0.92242	0.00000	0.55709
+0.52645	0.73087	0.00000	0.00000
+0.42698	0.66288	0.00000	0.00000
+0.89026	0.00000	1.05659	2.53715
+0.00000	0.69295	0.00000	0.00000
+0.71652	0.66288	0.00000	0.96321
+0.00000	0.73087	0.00000	0.00000
+1.94443	0.92242	1.05659	0.55709
+0.00000	0.69295	0.00000	0.87544
+0.95343	0.00000	0.00000	0.69850
+
+Iteration 1 of dynamic programming (coflow 5),  Sb = [2,5,8,10]
+	w=0	1	2	3	4	5	
+	P=0.00	0.92	Inf	Inf	Inf	Inf	
+	S={}	{5}	{}	{}	{}	{}	
+Iteration 2 of dynamic programming (coflow 8),  Sb = [2,5,8,10]
+	w=0	1	2	3	4	5	
+	P=0.00	0.92	1.06	Inf	Inf	Inf	
+	S={}	{5}	{8}	{}	{}	{}	
+Iteration 3 of dynamic programming (coflow 2),  Sb = [2,5,8,10]
+	w=0	1	2	3	4	5	
+	P=0.00	0.92	1.06	3.00	Inf	Inf	
+	S={}	{5}	{8}	{8,2}	{}	{}	
+Iteration 4 of dynamic programming (coflow 10),  Sb = [2,5,8,10]
+	w=0	1	2	3	4	5	
+	P=0.00	0.56	1.06	1.61	3.56	Inf	
+	S={}	{10}	{8}	{8,10}	{8,2,10}	{}	
+Max weight = 4
+Accepted coflows: [8,2,10]
+Rejected coflows: [5]
+Dynamic programming: W = 8
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+0.00000	0.00000	0.92242	0.00000	0.00000	0.55709
+0.00000	0.00000	0.73087	1.64609	0.00000	0.00000
+1.18575	0.00000	0.66288	0.00000	0.94471	0.00000
+0.00000	1.35944	0.00000	0.54599	0.00000	2.53715
+0.00000	0.00000	0.69295	0.83995	0.00000	0.00000
+0.00000	0.00000	0.66288	1.69173	0.00000	0.96321
+0.00000	0.00000	0.73087	0.79431	0.00000	0.00000
+0.00000	0.00000	0.92242	0.00000	0.00000	0.55709
+1.18575	1.35944	0.69295	0.54599	0.94471	0.87544
+0.00000	0.00000	0.00000	0.00000	0.00000	0.69850
+
+Iteration 1 of dynamic programming (coflow 5),  Sb = [3,4,5,6,7,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	0.69	Inf	Inf	Inf	Inf	Inf	Inf	Inf	
+	S={}	{5}	{}	{}	{}	{}	{}	{}	{}	
+Iteration 2 of dynamic programming (coflow 3),  Sb = [3,4,5,6,7,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	0.69	1.19	Inf	Inf	Inf	Inf	Inf	Inf	
+	S={}	{5}	{3}	{}	{}	{}	{}	{}	{}	
+Iteration 3 of dynamic programming (coflow 7),  Sb = [3,4,5,6,7,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	0.69	1.19	Inf	Inf	Inf	Inf	Inf	Inf	
+	S={}	{5}	{3}	{}	{}	{}	{}	{}	{}	
+Iteration 4 of dynamic programming (coflow 6),  Sb = [3,4,5,6,7,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	0.69	0.55	1.24	1.73	Inf	Inf	Inf	Inf	
+	S={}	{5}	{6}	{5,6}	{3,6}	{}	{}	{}	{}	
+Iteration 5 of dynamic programming (coflow 4),  Sb = [3,4,5,6,7,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	0.69	0.55	1.24	1.73	Inf	Inf	Inf	Inf	
+	S={}	{5}	{6}	{5,6}	{3,6}	{}	{}	{}	{}	
+Iteration 6 of dynamic programming (coflow 10),  Sb = [3,4,5,6,7,10]
+	w=0	1	2	3	4	5	6	7	8	
+	P=0.00	0.69	0.55	1.24	1.73	2.61	Inf	Inf	Inf	
+	S={}	{5}	{6}	{5,6}	{3,6}	{3,6,10}	{}	{}	{}	
+Max weight = 5
+Accepted coflows: [3,6,10]
+Rejected coflows: [4,5,7]
+Dynamic programming: W = 3
+
+Processing time matrix D of coflow set Sb: [n_links * n_coflow]
+1.77069	0.00000	0.55709
+0.52645	0.00000	0.00000
+0.42698	0.00000	0.00000
+0.89026	1.08457	2.53715
+0.00000	0.00000	0.00000
+0.71652	0.00000	0.96321
+0.00000	0.00000	0.00000
+1.94443	0.00000	0.55709
+0.00000	0.00000	0.87544
+0.95343	1.08457	0.69850
+
+Iteration 1 of dynamic programming (coflow 9),  Sb = [2,9,10]
+	w=0	1	2	3	
+	P=0.00	1.08	Inf	Inf	
+	S={}	{9}	{}	{}	
+Iteration 2 of dynamic programming (coflow 2),  Sb = [2,9,10]
+	w=0	1	2	3	
+	P=0.00	0.95	2.04	Inf	
+	S={}	{2}	{9,2}	{}	
+Iteration 3 of dynamic programming (coflow 10),  Sb = [2,9,10]
+	w=0	1	2	3	
+	P=0.00	0.70	1.65	2.74	
+	S={}	{10}	{2,10}	{9,2,10}	
+Max weight = 3
+Accepted coflows: [9,2,10]
+Rejected coflows: []
+
+Preliminary results:
+	E_final = union(all E_ell) = [3,4,5,7,9,10]
+	S_final = S\E_final = [1,2,6,8]
+
+Sort S_final in increasing order of deadline (EDD):
+	Deadlines of coflows [1,8,6,2] are [1.2493,1.6627,2.0927,3.7906] => S_final = [9,2,10]
+
+Sort E_final in increasing order of max_{all ell} vol_{k,ell} / (T_k + epsilon)
+	c3: volume on link [1,2,3,4,5,6,7,8,9,10] are [0,0,1.1857,0,0,0,0,0,1.1857,0]
+		Criteria for c3 = c.weight * max(c_vols)/(c.deadline + 1e-6)
+						= 2 * max(0,0,1.1857,0,0,0,0,0,1.1857,0)/(1.71923 + 1e-6)
+						= 2 * 1.18575/(1.71923 + 1e-6)
+						= 1.37939
+	c4: volume on link [1,2,3,4,5,6,7,8,9,10] are [0,0,0,1.3594,0,0,0,0,1.3594,0]
+		Criteria for c4 = c.weight * max(c_vols)/(c.deadline + 1e-6)
+						= 1 * max(0,0,0,1.3594,0,0,0,0,1.3594,0)/(2.14573 + 1e-6)
+						= 1 * 1.35944/(2.14573 + 1e-6)
+						= 0.63356
+	c5: volume on link [1,2,3,4,5,6,7,8,9,10] are [0.92242,0.73087,0.66288,0,0.69295,0.66288,0.73087,0.92242,0.69295,0]
+		Criteria for c5 = c.weight * max(c_vols)/(c.deadline + 1e-6)
+						= 1 * max(0.92242,0.73087,0.66288,0,0.69295,0.66288,0.73087,0.92242,0.69295,0)/(1.29890 + 1e-6)
+						= 1 * 0.92242/(1.29890 + 1e-6)
+						= 0.71016
+	c7: volume on link [1,2,3,4,5,6,7,8,9,10] are [0,0,0.94471,0,0,0,0,0,0.94471,0]
+		Criteria for c7 = c.weight * max(c_vols)/(c.deadline + 1e-6)
+						= 1 * max(0,0,0.94471,0,0,0,0,0,0.94471,0)/(1.79814 + 1e-6)
+						= 1 * 0.94471/(1.79814 + 1e-6)
+						= 0.52538
+	c9: volume on link [1,2,3,4,5,6,7,8,9,10] are [0,0,0,1.0846,0,0,0,0,0,1.0846]
+		Criteria for c9 = c.weight * max(c_vols)/(c.deadline + 1e-6)
+						= 1 * max(0,0,0,1.0846,0,0,0,0,0,1.0846)/(1.08769 + 1e-6)
+						= 1 * 1.08457/(1.08769 + 1e-6)
+						= 0.99713
+	c10: volume on link [1,2,3,4,5,6,7,8,9,10] are [0.55709,0,0,2.5372,0,0.96321,0,0.55709,0.87544,0.6985]
+		Criteria for c10 = c.weight * max(c_vols)/(c.deadline + 1e-6)
+						= 1 * max(0.55709,0,0,2.5372,0,0.96321,0,0.55709,0.87544,0.6985)/(4.10294 + 1e-6)
+						= 1 * 2.53715/(4.10294 + 1e-6)
+						= 0.61837
+
+Finally:
+	S_final = [1,8,6,2], E_final = [7,10,4,5,9,3], sigma = [1,8,6,2,7,10,4,5,9,3]
+
+[5,10]
+t_total = 10.04688s (0.00279h), n_iters = 1
+method	rac_avg	wrac_avg	cct_norm_avg
+dcoflow_min_all	0.40	0.43	1.14
+dcoflow_min_negative	0.30	0.21	1.25
+dcoflow_min_congested	0.30	0.21	1.25
+w_dcoflow_min_all	0.40	0.43	1.14
+w_dcoflow_min_negative	0.30	0.21	1.25
+w_dcoflow_min_congested	0.30	0.21	1.25
+dcoflow_dp	0.40	0.50	1.17
+dcoflow_mh	0.40	0.29	1.39
+sincronia	0.20	0.29	1.00
+cs_mha	0.30	0.21	1.28
+cs_dp	0.40	0.50	1.17
+varys	0.30	0.21	1.24
+CdsOptim	0.40	0.43	1.67
+CdsRelax	0.30	0.21	1.75
+w_CdsOptim	0.40	0.50	1.55
+w_CdsRelax	0.40	0.50	1.47
