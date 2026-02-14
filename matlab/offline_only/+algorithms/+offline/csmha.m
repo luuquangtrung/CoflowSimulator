@@ -1,4 +1,6 @@
-% (c) 2022 Quang-Trung Luu (LAAS-CNRS)
+% (c) 2023 Quang-Trung Luu
+%     L2S, CentraleSupélec, Université Paris-Saclay
+%	  quangtrung.luu@centralesupelec.fr
 % Implementation of CS-MHA algorithm
 % Reference: S. Luo et al., “Decentralized deadline-aware coflow scheduling for datacenter networks,” in Proc. IEEE ICC, 2016, pp. 1–6.
 % Inputs:

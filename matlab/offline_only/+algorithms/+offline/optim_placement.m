@@ -1,4 +1,6 @@
-% (c) 2022 Quang-Trung Luu (LAAS-CNRS)
+% (c) 2023 Quang-Trung Luu
+%     L2S, CentraleSupélec, Université Paris-Saclay
+%	  quangtrung.luu@centralesupelec.fr
 % Linear program to solve the optimal reducer placement problem
 % Inputs:
 % - fabric: the Fabric ojbect representing the network

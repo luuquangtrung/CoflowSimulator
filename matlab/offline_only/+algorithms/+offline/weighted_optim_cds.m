@@ -1,3 +1,6 @@
+% (c) 2023 Quang-Trung Luu
+%     L2S, CentraleSupélec, Université Paris-Saclay
+%	  quangtrung.luu@centralesupelec.fr
 % Implementation of [Tseng2019]
 % [0,T] is divided into M disjoint time slots such that their endpoints are either a_j or d_j if not 0 or T
 % Remarks:

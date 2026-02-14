@@ -1,4 +1,6 @@
-% (c) 2022 Quang-Trung Luu (LAAS-CNRS)
+% (c) 2023 Quang-Trung Luu
+%     L2S, CentraleSupélec, Université Paris-Saclay
+%	  quangtrung.luu@centralesupelec.fr
 % Implementation of Moore-Hodgson algorithm
 % Reference:    J.M.Moore, “An n job, one machine sequencing algorithm for minimizing the number of late jobs,” 
 %               Management Science, 15(1):102–109, 1968

@@ -1,4 +1,6 @@
-% (c) 2022 Quang-Trung Luu (LAAS-CNRS)
+% (c) 2023 Quang-Trung Luu
+%     L2S, CentraleSupélec, Université Paris-Saclay
+%	  quangtrung.luu@centralesupelec.fr
 % Modification of DCoflow algorithm by adding coflow weights (WDCoflow)
 % Inputs:
 % - method: name of WDCoflow variant: 'wDcoflow_min_link', 'wDcoflow_min_sum_negative', 'wDcoflow_min_sum_congested'

@@ -1,4 +1,6 @@
-% (c) 2022 Quang-Trung Luu (LAAS-CNRS)
+% (c) 2023 Quang-Trung Luu
+%     L2S, CentraleSupélec, Université Paris-Saclay
+%	  quangtrung.luu@centralesupelec.fr
 % Dynamic programming to solve the problem 1||\sum w_j U_j 
 % 1||\sum w_j U_j : Graham notation indicating 1 machine and objective \sum w_j U_j 
 % Inputs:

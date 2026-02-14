@@ -1,4 +1,6 @@
-% (c) 2022 Quang-Trung Luu (LAAS-CNRS)
+% (c) 2023 Quang-Trung Luu
+%     L2S, CentraleSupélec, Université Paris-Saclay
+%	  quangtrung.luu@centralesupelec.fr
 % Implementation of linear programs CDS-LP and CDS-LPA
 % Reference:    S.-H. Tseng and A. Tang, “Coflow deadline scheduling via network-aware optimization,” 
 %               in Proc. Annu. Allert. Conf. Commun. Control Comput., 2018, pp. 829–833.

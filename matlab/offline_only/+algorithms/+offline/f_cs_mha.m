@@ -1,15 +1,16 @@
-function OptimOut = f_cs_mha(fabric, coflows)
-
-% rng(1);             % fix randomness scheme
-OptimOut = struct;  % output struct
-
-%% MaxCds heuristic (offline)
+% (c) 2023 Quang-Trung Luu
+%     L2S, CentraleSupélec, Université Paris-Saclay
+%	  quangtrung.luu@centralesupelec.fr
+% MaxCds heuristic (offline)
 % Parameters:
 % - fabric: the Fabric ojbect representing the network
 % - coflows: an array of Coflow objects within the fabric
 
-% Quang-Trung Luu, LIA
-% (c) LIA, 2020
+
+function OptimOut = f_cs_mha(fabric, coflows)
+
+% rng(1);             % fix randomness scheme
+OptimOut = struct;  % output struct
 
 %% Initializations:
 % Number of links
