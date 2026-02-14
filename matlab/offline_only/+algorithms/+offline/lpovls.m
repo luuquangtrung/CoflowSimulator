@@ -1,5 +1,6 @@
-% (c)   2023 Quang-Trung Luu
-%       School of Electrical and Electronic Engineering
+% (c) 2023 Quang-Trung Luu
+%     L2S, CentraleSupélec, Université Paris-Saclay
+%	  quangtrung.luu@centralesupelec.fr
 % Implementation of LP-OV-LS algorithm
 % Reference:    M. Shafiee and J. Ghaderi, "An Improved Bound for Minimizing
 %               the Total Weighted Completion Time of Coflows in Datacenters," 
